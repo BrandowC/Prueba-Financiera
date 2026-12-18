@@ -271,7 +271,17 @@ Requiere Docker y Docker Compose. Levanta PostgreSQL y el backend:
 docker compose up --build
 ```
 
-API disponible en `http://localhost:8080`. Credenciales opcionales: copiar `.env.example` a `.env` y editarlas.
+Se levantan tres servicios:
+
+| Servicio | URL |
+|---|---|
+| Frontend (React + Vite + nginx) | `http://localhost:3000` |
+| Backend (Spring Boot) | `http://localhost:8080` |
+| PostgreSQL | `localhost:5432` |
+
+El frontend vive en `frontend/` y nginx redirige `/api` al backend, por lo que no requiere configurar CORS. Para desarrollarlo sin Docker: `cd frontend && npm install && npm run dev` (puerto 5173, con el backend en 8080).
+
+Credenciales opcionales: copiar `.env.example` a `.env` y editarlas.
 
 Detener (conservando datos):
 
